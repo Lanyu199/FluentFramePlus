@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "FluentFrame Plus",
+  "version": "0.1.0",
+  "description": "Unofficial Windows fork of FluentFrame. Bilingual YouTube subtitles with local translation, optional Codex and English study notes.",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "activeTab",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js",
+        "language.js"
+      ],
+      "css": [
+        "styles.css"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "FluentFrame Plus",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt6VYNV5ssFLFhx1F07oh0lX60jkJ9CDT9chOU5kv2aznGTxLCQ7B+FGKH7+Mv0WmXpgHz3ojHT+tNyQiiAH3sJCq4+DLCgsGqF02X5JAtR+T6W1tMF7XXs2YeB/uIX8ASKweBhksqPuYfkMOTrb67n8iW4Ff3gdPkFcIhyUJtogdNgWkZDNo5gpSIsQpm3FOIro7GoY1vm4PjIY4V6AhLrpN3QVl9lyx3Zj9+6nydC2/i1DWexmfwnoU/h8+FeW+yWssXCHM7QcKN+AbC9fFaWY+VlzZXS/yRcK2ishaZBGaHpw93/LJblFSEuY5XzcFDi/tLNFyGuaOiHfIKoTMNwIDAQAB",
+  "version_name": "0.1.0-beta"
+}

@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Blue hour • FluentFrame Plus</title>
+<style>
+body{margin:0;background:#0d1a23;color:#eefff8;font:16px "Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+#movie_player{width:100vw;height:100vh;position:relative;overflow:hidden;background:#182a38}
+#movie_player video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#brand{position:absolute;left:5%;top:8%;color:#152e39;letter-spacing:3px;font-weight:650;font-size:14px}
+#brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#156559;margin-right:10px}
+#brand h1{letter-spacing:-2px;font:600 52px/1.06 "Segoe UI",sans-serif;letter-spacing:-2px;margin:19px 0 14px}
+#brand p{font-size:15px;letter-spacing:1px;font-weight:500}
+.ytp-right-controls{position:absolute;right:4%;bottom:14px;display:flex;align-items:center;gap:16px;z-index:2100}
+.ytp-subtitles-button{border:1px solid #b1c8d0;background:none;font:600 13px/18px Arial;border-radius:4px;color:#fff;padding:1px 5px}
+.footer{position:absolute;bottom:26px;left:5%;right:15%;font:14px "Segoe UI";display:flex;align-items:center;gap:16px;letter-spacing:1px}
+.footer .track{height:3px;flex:1;background:#b4ced540}.track>div{width:0;height:3px;background:#7ae8d4}
+</style></head>
+<body><ytd-watch-flexy video-id="demoClips01"><div id="movie_player" class="html5-video-player">
+<video preload="auto" muted playsinline src="/lab.webm"></video>
+<svg id="art" viewBox="0 0 1120 680" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#91c9cf"/><stop offset=".48" stop-color="#ffdfb1"/><stop offset="1" stop-color="#f3a582"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#8bb7b4"/><stop offset=".36" stop-color="#417780"/><stop offset="1" stop-color="#0f2736"/></linearGradient>
+<linearGradient id="bank" x2="0" y2="1"><stop stop-color="#194454"/><stop offset="1" stop-color="#0b1e30"/></linearGradient>
+<g id="fir"><path d="m0 0 -15 33 6 -2 -14 28 9 -3 -16 32 28 -6 0 14 5 0 0 -14 26 6 -15 -31 8 3 -14 -29 6 2z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1120v680H0z"/>
+<circle cx="605" cy="300" r="87" fill="#fff3c8"/>
+<g fill="none" stroke-linecap="round" stroke-width="2.8" stroke="#364e57"><path d="M452 222q10 -3 16 6q2 -9 14 -12m-64 -13q7 -2 12 4q3 -7 11 -8m54 46q7 -4 13 2q0 -5 9 -9"/></g>
+<path fill="#a4aa9a" d="M0 340L207 304 303 326 368 318 490 350 529 342 592 363 722 315 857 329 965 292 1120 265 1120 433H0z"/>
+<path fill="#659399" d="M0 244L118 291 197 343 287 334 442 380 588 400 705 367 852 315 935 324 1120 263V462H0z"/>
+<path fill="url(#lake)" d="M0 401h1120v279H0z"/>
+<path fill="#ffdc9f" opacity=".64" d="M539 404h134l-38 4 22 4 -130 4 55 3 -66 4 143 1 -7 4 -65 1 103 4 -158 2 114 4 -91 4 142 2 -173 5 123 1 -112 5 82 2 -127 4 44 -5 -67 -6 37 -2 -32 -5 48 -4z"/>
+<path fill="#305b68" d="M0 319q110 9 231 71l218 16 -266 18 74 6L0 471M1120 206l-186 88 -37 69 -165 52 135 16 -80 11 333 15z"/>
+<path fill="url(#bank)" d="M0 375L231 477 373 503 217 520 396 531 745 512 939 482 818 471 1120 381V680H0Z"/>
+<g fill="#153648"><use href="#fir" transform="translate(27 235) scale(2.1)"/><use href="#fir" transform="translate(94 297) scale(1.6)"/><use href="#fir" transform="translate(145 333) scale(1.35)"/><use href="#fir" transform="translate(207 384)"/><use href="#fir" transform="translate(1073 173) scale(3)"/><use href="#fir" transform="translate(965 288) scale(2.2)"/><use href="#fir" transform="translate(877 360) scale(1.3)"/></g>
+</svg>
+<div id="brand"><i></i>FLUENTFRAME PLUS<h1>Before sunrise</h1><p>英语短片练习 &nbsp; / &nbsp; 本地模拟播放器</p></div>
+<div class="footer">▶ <span id="clock">00:00</span><div class="track"><div id="progress"></div></div>00:12</div>
+<div class="ytp-right-controls"><button class="ytp-subtitles-button" aria-label="Subtitles" aria-pressed="false">CC</button></div>
+</div>
+<div hidden id="transcript">
+<transcript-segment-view-model><span class="segment-timestamp">0:00</span><span role="text">We set off before sunrise.</span></transcript-segment-view-model>
+<transcript-segment-view-model><span class="segment-timestamp">0:04</span><span role="text">The train broke down on the way.</span></transcript-segment-view-model>
+<transcript-segment-view-model><span class="segment-timestamp">0:08</span><span role="text">We made it just in time.</span></transcript-segment-view-model>
+</div><div id="above-the-fold"><h1>Before sunrise</h1></div></ytd-watch-flexy>
+<script>
+const p=document.querySelector("#movie_player"), v=p.querySelector("video");
+window.ytInitialPlayerResponse={videoDetails:{videoId:"demoClips01",isLive:false},playabilityStatus:{status:'OK'},captions:{playerCaptionsTracklistRenderer:{captionTracks:[{languageCode:'en'}]}}};
+p.getVideoData=()=>({video_id:'demoClips01'});p.getPlayerResponse=()=>window.ytInitialPlayerResponse;
+p.getCurrentTime=()=>v.currentTime;p.getDuration=()=>v.duration;
+v.addEventListener('timeupdate',()=>{
+  document.getElementById('clock').textContent='00:'+String(Math.floor(v.currentTime)).padStart(2,'0');
+  document.getElementById('progress').style.width=100*v.currentTime/12+'%';
+});
+const cc=p.querySelector('button');
+cc.onclick=()=>cc.setAttribute('aria-pressed',cc.getAttribute('aria-pressed')==='true'?'false':'true');
+</script></body></html>

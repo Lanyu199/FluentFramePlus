@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.gz binary
+*.cmd -text whitespace=cr-at-eol
+*.ps1 text eol=lf

@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FluentFrame Plus</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #12161e;
+        --line: #313846;
+        --muted: #b0bbcb;
+        --accent: #86e6ca;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100vw;
+        min-width: 372px;
+        max-width: 800px;
+        margin: 0;
+        overflow-x: hidden;
+      }
+      body {
+        padding: 18px;
+        background: var(--bg);
+        color: #f5f7fb;
+        font:
+          13px/1.45 system-ui,
+          sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header,
+      nav,
+      footer,
+      form,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header {
+        margin-bottom: 16px;
+        gap: 10px;
+      }
+      h1 {
+        font-size: 17px;
+        letter-spacing: -0.45px;
+        margin: 0;
+      }
+      header svg {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        color: var(--accent);
+        background: #223c3b;
+      }
+      header span {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      nav {
+        padding: 4px;
+        background: #090d14;
+        border-radius: 11px;
+        gap: 3px;
+        margin-bottom: 18px;
+      }
+      button,
+      select,
+      input {
+        min-width: 0;
+        min-height: 36px;
+        font: inherit;
+        color: inherit;
+        background: #202733;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 7px 10px;
+      }
+      select,
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        font-weight: 550;
+        transition:
+          background-color 0.14s,
+          border-color 0.14s;
+      }
+      button:hover,
+      select:hover {
+        background: #303948;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      nav button,
+      footer button {
+        background: none;
+        border: 0;
+        color: var(--muted);
+        flex: 1;
+        font-size: 12px;
+        min-height: 32px;
+      }
+      nav [aria-pressed="true"] {
+        background: #293341;
+        color: white;
+        border-radius: 8px;
+      }
+      #providers {
+        padding: 0;
+        border: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+        min-width: 0;
+      }
+      label {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 12px;
+        min-width: 0;
+      }
+      label select,
+      #profile,
+      #refinement-profile,
+      #learning-profile {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        font-size: 13px;
+        color: white;
+      }
+      select:disabled {
+        opacity: 1;
+        color: #abb7c8;
+        cursor: default;
+      }
+      input[type="checkbox"] {
+        margin: 0 7px 0 0;
+        vertical-align: middle;
+        min-height: 0;
+        accent-color: var(--accent);
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      #notice,
+      #status {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        color: var(--muted);
+      }
+      #status:empty {
+        display: none;
+      }
+      #notice {
+        padding-left: 10px;
+        border-left: 2px solid #537067;
+      }
+      #prepare {
+        background: none;
+        color: var(--accent);
+      }
+      #generate,
+      #apply-provider,
+      #enqueue-current {
+        width: 100%;
+        min-height: 42px;
+        margin-top: 14px;
+        background: var(--accent);
+        color: #0a3028;
+        border: 0;
+        font-weight: 700;
+      }
+      #generate:hover,
+      #apply-provider:hover,
+      #enqueue-current:hover {
+        background: #a4f3dd;
+      }
+      #enqueue-current {
+        margin: 0 0 10px;
+      }
+      #enqueue-url {
+        flex: 1;
+      }
+      #status {
+        margin-top: 12px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 14px;
+        padding-top: 10px;
+      }
+      details {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      summary {
+        padding: 6px 0;
+      }
+      #refresh-health {
+        margin-top: 8px;
+      }
+      .queue-title,
+      .subtitle-library-title-heading {
+        font-weight: 650;
+        margin: 12px 0 6px;
+      }
+      #queue-list {
+        max-height: 200px;
+        overflow: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+      #queue-summary,
+      #queue-running,
+      #subtitle-library-summary {
+        color: #cbd5e1;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      #queue-list,
+      #subtitle-library-list {
+        display: grid;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      #subtitle-library-list {
+        max-height: 260px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+      .queue-job,
+      .subtitle-library-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: center;
+        padding: 7px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 7px;
+        background: rgba(30, 41, 59, 0.46);
+      }
+      .queue-job-text,
+      .subtitle-library-text {
+        min-width: 0;
+      }
+      .queue-job-title,
+      .subtitle-library-title {
+        color: #dbeafe;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .queue-job-detail,
+      .subtitle-library-detail {
+        margin-top: 2px;
+        color: #94a3b8;
+        font-size: 10px;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .queue-job-actions {
+        display: flex;
+        gap: 4px;
+      }
+      .queue-job-actions button {
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+      .subtitle-library-item button {
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+      .health-line {
+        padding: 7px 0;
+        color: #cbd5e1;
+        font-size: 12px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      }
+      .health-line:last-child {
+        border-bottom: 0;
+      }
+      .health-line[data-state="ok"] {
+        color: #86efac;
+      }
+      .health-line[data-state="missing"] {
+        color: #fca5a5;
+      }
+
+      .queue-job-detail,
+      .subtitle-library-detail {
+        font-size: 11px;
+        line-height: 1.4;
+      }
+      .queue-job[data-status="failed"] .queue-job-detail {
+        color: #ffb8ae;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .queue-job-actions button,
+      .subtitle-library-item button {
+        min-height: 30px;
+      }
+      .queue-title {
+        justify-content: space-between;
+      }
+      #queue-filter {
+        min-height: 30px;
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      #library-search {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .more {
+        width: 100%;
+        margin-top: 6px;
+        min-height: 30px;
+        padding: 4px;
+        color: var(--accent);
+        font-size: 12px;
+      }
+      #queue-running:empty {
+        display: none;
+      }
+      #queue-running {
+        overflow-wrap: anywhere;
+      }
+      .queue-job[data-status="running"] {
+        border-color: #70ceb1;
+      }
+      .queue-job[data-status="failed"] button:first-child {
+        color: #ffb8ae;
+      }
+      #queue-list,
+      #subtitle-library-list {
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+      #discard {
+        margin-top: 14px;
+        min-height: 42px;
+        flex: none;
+      }
+      #queue-list [data-status="done"] .queue-job-detail {
+        color: #86e6ca;
+      }
+      body:has(#apply-provider:not([hidden])) footer {
+        display: none;
+      }
+      #providers:has(#enhance:checked) {
+        gap: 8px;
+      }
+      #providers:has(#enhance:checked) #notice {
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      #providers:has(#enhance:checked):has(label:not([hidden]) #profile)
+        label:is(:has(#profile), :has(#learning-profile)),
+      #providers:has(#enhance:checked) label:has(#refinement-profile),
+      #providers:has(label:not([hidden]) #refinement-profile) label:has(#learning-profile) {
+        grid-column: auto;
+      }
+      #library-views {
+        gap: 16px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 14px;
+      }
+      #library-views button {
+        color: var(--muted);
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        border-radius: 0;
+        padding: 4px 0 9px;
+      }
+      #library-views [aria-pressed="true"] {
+        color: var(--accent);
+        border-color: currentColor;
+      }
+      #save-current,
+      #saved-search {
+        width: 100%;
+      }
+      #save-current {
+        margin-bottom: 10px;
+        color: var(--accent);
+        background: #193532;
+        border-color: #336155;
+      }
+      #save-current:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+      #save-form {
+        flex-wrap: wrap;
+      }
+      #save-url[aria-invalid="true"] {
+        flex-basis: 100%;
+        border-color: #ee998f;
+      }
+      #save-form:has([aria-invalid="true"]) button {
+        display: none;
+      }
+      #save-form:has([aria-invalid="true"]) + #save-status {
+        color: #ffb8ae;
+      }
+      body:has(#enhance:checked) header {
+        margin-bottom: 10px;
+      }
+      body:has(#enhance:checked) nav {
+        margin-bottom: 10px;
+      }
+      body:has(#enhance:checked) footer {
+        margin-top: 8px;
+        padding-top: 6px;
+      }
+      body:has(#enhance:checked) #generate {
+        margin-top: 8px;
+      }
+      body:has(#setup[open]) #providers {
+        display: none;
+      }
+      #save-title {
+        width: 100%;
+      }
+      #save-url {
+        flex: 1;
+      }
+      #saved-card:has(#save-title:not([hidden])) #saved-list {
+        max-height: 125px;
+      }
+      #saved-card:has(#save-status:not(:empty)) #saved-list {
+        max-height: 140px;
+      }
+      #save-form button {
+        background: var(--accent);
+        color: #12332c;
+        padding-inline: 16px;
+      }
+      #saved-summary:not(:empty),
+      #save-status:not(:empty),
+      #saved-search {
+        margin-top: 12px;
+      }
+      #saved-summary,
+      #save-status,
+      #saved-list small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #save-status button {
+        min-height: 26px;
+        padding: 2px 8px;
+        color: var(--accent);
+      }
+      #saved-list {
+        max-height: 208px;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      #saved-list article {
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 2px;
+        border-radius: 0;
+      }
+      #saved-list a {
+        display: grid;
+        gap: 4px;
+        min-width: 0;
+        text-decoration: none;
+        color: inherit;
+      }
+      #saved-list strong {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+      }
+      #saved-list a:focus-visible strong {
+        -webkit-line-clamp: unset;
+      }
+      #saved-list a:focus-visible {
+        outline-offset: -1px;
+      }
+      #setup-guide {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      #native-host:not([data-state="missing"]) ~ #setup-guide {
+        display: none;
+      }
+      #saved-list a:hover {
+        color: var(--accent);
+      }
+      #saved-list button {
+        background: none;
+        color: var(--muted);
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      #saved-list button:hover {
+        color: #ffb8ae;
+      }
+      #subtitle-library-list {
+        max-height: 215px;
+      }
+      @media (min-width: 801px) {
+        html,
+        body {
+          margin: auto;
+        }
+        #saved-list,
+        #subtitle-library-list {
+          max-height: 55vh;
+        }
+      }
+      #ff-ui-language {
+        font-size: 12px;
+        padding: 4px 6px;
+        min-height: 30px;
+      }
+      html[lang="zh-CN"] body {
+        line-height: 1.4;
+      }
+      #goals {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      #goals button {
+        flex: 1;
+        font-size: 12px;
+        padding: 5px 2px;
+        min-height: 32px;
+        background: transparent;
+        color: var(--muted);
+      }
+      #goals [aria-pressed="true"] {
+        background: #193532;
+        color: var(--accent);
+        border-color: #41776b;
+      }
+      #video-context {
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 10px;
+      }
+      #open-collection {
+        display: block;
+        color: var(--accent);
+        padding: 4px 0 8px;
+        text-decoration: none;
+      }
+      body:has(#video-context:not([hidden])) #goals {
+        margin-bottom: 6px;
+      }
+      body:has(#pack-status:not(:empty)) footer {
+        display: none;
+      }
+      #pack-status:empty,
+      body:has(#setup[open]) :is(#goals, #video-context, #generate) {
+        display: none;
+      }
+      #pack-status {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      body:not(.collection) {
+        padding: 14px 16px;
+      }
+      header,
+      nav {
+        margin-bottom: 12px;
+      }
+      #providers {
+        gap: 8px;
+      }
+      #generate,
+      #apply-provider,
+      #discard {
+        margin-top: 10px;
+      }
+      #translate:has(#enhance:checked) #video-context {
+        display: none;
+      }
+      #translate:has(#enhance:checked) :is(input:not([type="checkbox"]), select, #prepare) {
+        min-height: 32px;
+        padding-block: 5px;
+      }
+      body:has(#enhance:checked) footer {
+        margin-top: 8px;
+        padding-top: 6px;
+      }
+      body:has(#enhance:checked) #status {
+        margin-block: 6px;
+      }
+      .collection {
+        padding: clamp(16px, 4vw, 32px);
+        font-size: 14px;
+      }
+      .collection header {
+        margin-bottom: 26px;
+      }
+      .collection #saved-list,
+      .collection #subtitle-library-list {
+        max-height: none;
+        overflow: visible;
+      }
+      .collection #saved-list article,
+      .study-entry {
+        padding: 16px;
+        background: #191f29;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 10px 0;
+        gap: 12px;
+      }
+      .collection #saved-list a {
+        flex: 1;
+      }
+      .collection #saved-list strong {
+        font-size: 15px;
+      }
+      .collection #saved-list button {
+        min-height: 32px;
+      }
+      .collection #library-views {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .collection .row {
+        flex-wrap: wrap;
+      }
+      #study-search {
+        flex: 1;
+        min-width: 130px;
+      }
+      .study-entry {
+        display: grid;
+        gap: 8px;
+        overflow-wrap: anywhere;
+      }
+      .study-entry textarea {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px;
+        color: inherit;
+        font: inherit;
+        resize: vertical;
+      }
+      .study-entry a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .study-entry p {
+        color: var(--muted);
+        margin: 0;
+      }
+      #study-message {
+        color: var(--muted);
+        margin-block: 10px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+      #providers label.wide:has(#target:disabled) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #providers label.wide #target:disabled {
+        width: auto;
+        min-height: 24px;
+        padding: 0 4px;
+        color: var(--muted);
+        border: none;
+        background: none;
+        opacity: 1;
+        appearance: none;
+      }
+      body[data-layered] #setup {
+        margin-top: 4px;
+      }
+      body[data-layered] #goals {
+        margin-bottom: 6px;
+      }
+      body[data-layered] footer {
+        margin-top: 4px;
+        padding-top: 3px;
+      }
+      #providers #pack-status:not(:empty) {
+        max-height: 36px;
+        overflow: auto;
+      }
+      body[data-layered] footer button {
+        min-height: 28px;
+        padding-block: 3px;
+      }
+      #import-links {
+        margin-block: 14px;
+      }
+      #playlist textarea,
+      #import-links textarea {
+        width: 100%;
+        background: #191f29;
+        color: inherit;
+        font: inherit;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+      }
+      #saved-hint {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .collection .subtitle-library-item {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .collection #saved-list a {
+        min-width: 160px;
+      }
+      .collection #saved-list strong {
+        overflow-wrap: anywhere;
+      }
+      html:has(body.collection),
+      body.collection {
+        min-width: 0;
+      }
+      @media (max-width: 400px) {
+        .collection header span {
+          display: none;
+        }
+        .collection #ff-ui-language {
+          margin-left: auto;
+        }
+        .collection #library-views {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4px;
+        }
+        .collection #study-search {
+          flex-basis: 100%;
+        }
+        .collection .study-entry textarea {
+          min-width: 0;
+          width: 100%;
+          box-sizing: border-box;
+        }
+      }
+      #study-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+        gap: 8px;
+        margin: 16px 0;
+      }
+      #study-stats div {
+        padding: 12px;
+        background: #1b2330;
+        border-radius: 10px;
+      }
+      #study-stats strong {
+        display: block;
+        font-size: 21px;
+        font-variant-numeric: tabular-nums;
+      }
+      #study-stats small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #study-stats div:nth-child(3) strong {
+        color: var(--accent);
+      }
+      #device-library[open] {
+        background: #191f29;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      #device-library summary {
+        font-weight: 600;
+      }
+      #device-library #device-status {
+        color: #94e6ce;
+        margin: 10px 0;
+      }
+      #device-library .row {
+        gap: 8px;
+      }
+      #device-snapshots,
+      #device-search input {
+        flex: 1;
+        min-width: 0;
+      }
+      #device-search {
+        display: flex;
+        gap: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        margin-top: 14px;
+      }
+      #device-results {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      #device-results li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      #device-results a {
+        color: #94e6ce;
+      }
+      @media (max-width: 520px) {
+        #device-library .row > * {
+          width: 100%;
+          flex: auto;
+        }
+      }
+      .collection details {
+        margin-block: 14px;
+      }
+      .collection details p,
+      #playlist-state,
+      #transfer-state {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      #playlist-url {
+        flex: 1 1 185px;
+      }
+      #playlist-items {
+        max-height: 190px;
+        overflow: auto;
+        overflow-wrap: anywhere;
+        padding-left: 20px;
+      }
+      #playlist-items:empty {
+        display: none;
+      }
+      #playlist-state:not(:empty),
+      #transfer-state:not(:empty) {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 9h14M5 16h10M5 23h8" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M22 14v10M17 19h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <h1>FluentFrame Plus</h1>
+      <span>Beta</span>
+      <select aria-label="Interface language" id="ff-ui-language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+      </select>
+    </header>
+    <nav id="views" aria-label="Workspace" hidden>
+      <button aria-controls="translate" aria-pressed="true">Translate</button>
+      <button aria-controls="library" aria-pressed="false">Library</button>
+      <button aria-controls="queue" aria-pressed="false">Queue</button>
+    </nav>
+    <main id="translate">
+      <div id="video-context" hidden></div>
+      <fieldset id="providers" aria-label="Translation settings" disabled>
+        <label class="wide"
+          >Translation engine
+          <select id="engine">
+            <option value="codex">Plus · bilingual subtitles</option>
+            <option value="chrome">Chrome Translator · live</option>
+          </select>
+        </label>
+        <label class="wide"
+          >Translate into<select id="target">
+            <option value="zh-Hans">简体中文</option>
+            <option value="zh-Hant">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+          </select></label
+        >
+        <div class="wide" id="notice" role="status"></div>
+        <div id="pack-status" class="wide" role="status"></div>
+        <button id="prepare" type="button" class="wide">Prepare language pack</button>
+      </fieldset>
+      <div class="row">
+        <button id="apply-provider" type="button" hidden>Apply settings</button>
+        <button id="discard" type="button" hidden>Cancel</button>
+      </div>
+      <button id="generate" type="button" disabled>Generate subtitles</button>
+    </main>
+    <section id="queue" hidden>
+      <button id="enqueue-current" type="button">Add current video to queue</button>
+      <form id="enqueue-url-form">
+        <input
+          id="enqueue-url"
+          inputmode="url"
+          aria-label="YouTube URL"
+          placeholder="Paste YouTube URL"
+        />
+        <button type="submit">Add</button>
+      </form>
+      <section id="queue-card" class="status-card queue-card" aria-label="Generation queue">
+        <div class="row queue-title">
+          <span>Generation queue</span>
+          <select id="queue-filter" aria-label="Filter queue">
+            <option value="all">All jobs</option>
+            <option value="active">In progress</option>
+            <option value="failed">Failed</option>
+            <option value="ready">Ready</option>
+          </select>
+        </div>
+        <div id="queue-summary">Loading queue...</div>
+        <div id="queue-running">Checking active job...</div>
+        <div id="queue-list"></div>
+        <button id="queue-more" class="more" hidden>Show more</button>
+      </section>
+    </section>
+    <section id="library" hidden>
+      <a id="open-collection" target="_blank" href="popup.html#library">Open full library ↗</a>
+      <div id="library-views" class="row">
+        <button id="saved-view" aria-pressed="true">Saved</button>
+        <button id="history-view" aria-pressed="false">Subtitle history</button>
+        <button id="study-view" hidden aria-pressed="false">Study records</button>
+        <button id="jobs-view" hidden aria-pressed="false">Queue</button>
+      </div>
+      <section id="study-card" hidden>
+        <div id="study-stats">
+          <div><strong>0</strong><small>Unique phrases</small></div>
+          <div><strong>0</strong><small>Mastered cards</small></div>
+          <div><strong>0</strong><small>Due now</small></div>
+          <div><strong>0</strong><small>Reviewed today</small></div>
+        </div>
+        <div class="row">
+          <input
+            id="study-search"
+            type="search"
+            aria-label="Find a phrase or sentence"
+            placeholder="Find a phrase or sentence"
+          />
+          <select id="study-filter" aria-label="Study records">
+            <option value="all">All phrases</option>
+            <option value="review">Needs review</option>
+            <option value="known">Known</option>
+            <option value="today">Reviewed today</option>
+            <option value="repeated">Across videos</option>
+          </select>
+        </div>
+        <div id="study-message" role="status"></div>
+        <div id="study-list"></div>
+        <button id="study-more" hidden>Show more</button>
+        <div class="row">
+          <select id="study-format" aria-label="Export notes">
+            <option value="md">Markdown</option>
+            <option value="csv">CSV</option>
+            <option value="tsv">Anki TSV</option></select
+          ><button id="study-export" disabled>Export notes</button>
+        </div>
+      </section>
+      <section id="saved-card" aria-label="Saved videos">
+        <button id="save-current" hidden>Save current video</button>
+        <form id="save-form">
+          <input
+            id="save-url"
+            aria-label="YouTube link"
+            placeholder="Paste a YouTube link"
+            autocomplete="off"
+          />
+          <button type="submit">Save</button>
+          <input
+            id="save-title"
+            aria-label="Video title"
+            maxlength="300"
+            placeholder="Video title (optional)"
+            hidden
+          />
+        </form>
+        <details id="import-links" hidden>
+          <summary>Import links</summary>
+          <textarea
+            rows="4"
+            aria-label="One YouTube link per line"
+            placeholder="One YouTube link per line"
+          ></textarea>
+          <button>Save links</button>
+        </details>
+        <details id="playlist" hidden>
+          <summary>Import a playlist</summary>
+          <p>
+            The local helper reads up to 500 public video titles from YouTube. No videos are downloaded.
+          </p>
+          <div class="row">
+            <textarea
+              rows="3"
+              id="playlist-url"
+              aria-label="YouTube playlist"
+              placeholder="YouTube playlist"
+            ></textarea
+            ><button id="preview-playlist">Preview</button>
+          </div>
+          <div id="playlist-state" role="status"></div>
+          <ul id="playlist-items"></ul>
+          <button id="save-playlist" hidden>Save new videos</button>
+        </details>
+        <details id="device-library" hidden>
+          <summary>On this computer</summary>
+          <p id="device-status" role="status" style="overflow-wrap: anywhere"></p>
+          <div class="row">
+            <button id="device-sync">Sync with this computer</button>
+            <button id="device-backup">Back up on this computer</button>
+          </div>
+          <p id="device-description">
+            Device backups include personal notes and generated materials. Playback positions and
+            credentials stay separate.
+          </p>
+          <button id="device-conflict" hidden>Use the device copy</button>
+          <div class="row">
+            <select id="device-snapshots" style="max-width: 100%" aria-label="Backup"></select>
+            <button id="device-restore">Restore missing items</button>
+          </div>
+          <form id="device-search">
+            <input
+              type="search"
+              maxlength="160"
+              aria-label="Search generated phrases"
+              placeholder="Search generated phrases"
+            /><button>Search</button>
+          </form>
+          <ul id="device-results"></ul>
+          <button id="device-more" hidden>Show more</button>
+        </details>
+        <details id="library-transfer" hidden>
+          <summary>Backup &amp; transfer</summary>
+          <p>
+            Includes saved links, positions, local study cards and reflections. Native notes and model
+            settings stay on this device. Imports add missing items only.
+          </p>
+          <div class="row">
+            <button id="file-write">Download backup</button>
+            <button id="file-read">Import file</button>
+            <input type="file" hidden accept=".json,application/json" aria-label="Import file" />
+          </div>
+          <p>
+            Optional Chrome Sync uses your browser account. Save here, then import on another synced
+            device.
+          </p>
+          <div class="row">
+            <button id="sync-write">Save to Chrome Sync</button>
+            <button id="sync-read">Import from Chrome Sync</button>
+            <button id="sync-clear">Delete synced backup</button>
+          </div>
+          <div id="transfer-state" role="status"></div>
+          <div class="row">
+            <button id="confirm-transfer" hidden>Confirm</button
+            ><button id="cancel-transfer" hidden>Cancel</button>
+          </div>
+        </details>
+        <div id="saved-hint" hidden>
+          Saved videos are links. Removing them keeps notes and subtitles.
+        </div>
+        <div id="save-status" role="status"></div>
+        <input
+          id="saved-search"
+          type="search"
+          aria-label="Search saved videos"
+          placeholder="Search saved videos"
+          hidden
+        />
+        <div id="saved-summary"></div>
+        <div id="saved-list"></div>
+        <button id="saved-more" class="more" hidden>Show more</button>
+      </section>
+      <section hidden id="subtitle-library-card" class="status-card" aria-label="Subtitle library">
+        <input
+          id="library-search"
+          type="search"
+          placeholder="Search by video title or ID"
+          aria-label="Search subtitle library"
+        />
+        <div id="subtitle-library-summary">Loading subtitle results...</div>
+        <div id="subtitle-library-list"></div>
+        <button id="library-more" class="more" hidden>Show more</button>
+      </section>
+    </section>
+    <div id="status" role="status"></div>
+    <footer>
+      <button id="toggle-page-pane" aria-label="Hide/show page pane">Show / hide panel</button>
+      <button id="reset-page-pane" aria-label="Reset page pane layout">Reset layout</button>
+    </footer>
+    <details id="setup" hidden>
+      <summary>Setup &amp; diagnostics</summary>
+      <section aria-label="Setup status">
+        <div id="native-host" class="health-line"></div>
+        <div id="local-text" class="health-line"></div>
+        <div id="local-speech" class="health-line"></div>
+        <div id="yt-dlp" class="health-line"></div>
+        <div id="agent" class="health-line"></div>
+        <p id="setup-guide">Open the setup guide.</p>
+      </section>
+      <button id="refresh-health" type="button">Refresh status</button>
+    </details>
+    <script src="language.js"></script>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

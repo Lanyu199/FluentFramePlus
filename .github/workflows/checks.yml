@@ -1,0 +1,24 @@
+name: Offline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node scripts/manifest.mjs
+      - run: node --test tests/extension.test.mjs tests/host.test.mjs tests/release.test.mjs
+      - shell: powershell
+        run: |
+          foreach ($file in 'Install.ps1','scripts/Install-Models.ps1','scripts/Register-Host.ps1') {
+            $errors = $null
+            [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file).Path, [ref]$null, [ref]$errors)
+            if ($errors) { throw $errors[0] }
+          }
